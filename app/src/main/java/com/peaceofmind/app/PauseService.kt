@@ -1,4 +1,4 @@
-package com.pieceofmind.app
+package com.peaceofmind.app
 
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification

@@ -1,4 +1,4 @@
-package com.pieceofmind.app
+package com.peaceofmind.app
 
 import android.app.KeyguardManager
 import android.content.Context

@@ -1,4 +1,4 @@
-package com.pieceofmind.app
+package com.peaceofmind.app
 
 import android.accessibilityservice.AccessibilityService
 import android.content.Intent

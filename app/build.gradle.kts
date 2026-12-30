@@ -4,15 +4,15 @@ plugins {
 }
 
 android {
-    namespace = "com.pieceofmind.app"
+    namespace = "com.peaceofmind.app"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.pieceofmind.app"
+        applicationId = "com.peaceofmind.app"
         minSdk = 31 // widgets can only hold a real Switch from Android 12
         targetSdk = 34
-        versionCode = 3
-        versionName = "0.3"
+        versionCode = 4
+        versionName = "0.4"
     }
 
     buildTypes {

@@ -1,11 +1,11 @@
-# Piece Of Mind
+# Peace Of Mind
 
 A very simple Android focus app. Switch it on and the apps you have not allowed are blocked.
 
 - Home screen widget with an On/Off switch
 - Settings > Apps: choose which apps are allowed during PoM, one by one or a whole category
-- Settings > Theme: a built-in wallpaper or your own photo for the Piece Of Mind home screen
-- Child lock: switching off asks for the screen lock, and Piece Of Mind settings, phone Settings
+- Settings > Theme: a built-in wallpaper or your own photo for the Peace Of Mind home screen
+- Child lock: switching off asks for the screen lock, and Peace Of Mind settings, phone Settings
   and the uninstaller are unavailable while on
 - Sends you back home when you open a blocked app
 - Pauses notifications from blocked apps (experimental, not yet tested)
@@ -17,7 +17,7 @@ Requires Android 12 or newer.
 
 1. Download the APK from the latest [release](../../releases/latest) on your phone.
 2. Open it and allow your browser to install unknown apps.
-3. Open Piece Of Mind and give it Accessibility and notification access.
+3. Open Peace Of Mind and give it Accessibility and notification access.
 
 On Android 13 or newer, sideloaded apps may need **App info > ⋮ > Allow restricted settings** first.
 

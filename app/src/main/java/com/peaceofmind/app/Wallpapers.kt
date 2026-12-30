@@ -1,4 +1,4 @@
-package com.pieceofmind.app
+package com.peaceofmind.app
 
 import android.content.Context
 import android.graphics.BitmapFactory
@@ -7,7 +7,7 @@ import android.net.Uri
 import android.widget.ImageView
 import java.io.File
 
-/** The backgrounds of the Piece Of Mind home screen: built-in ones, or the user's own photo. */
+/** The backgrounds of the Peace Of Mind home screen: built-in ones, or the user's own photo. */
 enum class Wallpaper(val title: Int, val drawable: Int) {
     CALM(R.string.wallpaper_calm, R.drawable.wallpaper),
     DUSK(R.string.wallpaper_dusk, R.drawable.wallpaper_dusk),

@@ -1,4 +1,4 @@
-package com.pieceofmind.app
+package com.peaceofmind.app
 
 import android.content.Intent
 import android.os.Bundle
@@ -9,7 +9,7 @@ import android.widget.RadioButton
 import android.widget.TextView
 import android.widget.Toast
 
-/** Theme: the wallpaper of the Piece Of Mind home screen. */
+/** Theme: the wallpaper of the Peace Of Mind home screen. */
 class ThemeActivity : LockedActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {

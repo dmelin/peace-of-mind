@@ -1,4 +1,4 @@
-package com.pieceofmind.app
+package com.peaceofmind.app
 
 import android.app.Activity
 import android.content.ComponentName
@@ -12,7 +12,7 @@ import android.widget.ImageView
 import android.widget.Switch
 import android.widget.TextView
 
-/** The Piece Of Mind home screen: the toggle on top, apps below. No widgets. */
+/** The Peace Of Mind home screen: the toggle on top, apps below. No widgets. */
 class HomeActivity : Activity() {
 
     private var apps = emptyList<App>()

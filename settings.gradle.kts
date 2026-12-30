@@ -4,5 +4,5 @@ pluginManagement {
 dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
-rootProject.name = "PieceOfMind"
+rootProject.name = "PeaceOfMind"
 include(":app")

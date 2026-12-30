@@ -1,11 +1,11 @@
-package com.pieceofmind.app
+package com.peaceofmind.app
 
 import android.app.NotificationManager
 import android.content.ComponentName
 import android.content.Context
 import android.provider.Settings
 
-/** Saved state shared by the widget, App Settings and the blocker. */
+/** Saved state shared by the widget, the settings pages and the blocker. */
 class Store(private val context: Context) {
     private val prefs = context.getSharedPreferences("state", Context.MODE_PRIVATE)
 

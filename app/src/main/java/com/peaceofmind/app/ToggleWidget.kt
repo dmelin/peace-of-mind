@@ -1,4 +1,4 @@
-package com.pieceofmind.app
+package com.peaceofmind.app
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -56,7 +56,7 @@ class ToggleWidget : AppWidgetProvider() {
     }
 
     companion object {
-        private const val ACTION_TOGGLE = "com.pieceofmind.app.TOGGLE"
+        private const val ACTION_TOGGLE = "com.peaceofmind.app.TOGGLE"
 
         fun refresh(context: Context) {
             val manager = AppWidgetManager.getInstance(context)
