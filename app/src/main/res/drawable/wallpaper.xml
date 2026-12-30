@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <gradient android:angle="270" android:startColor="#10262B" android:centerColor="#2C5A55" android:endColor="#8DB3A0" />
+        </shape>
+    </item>
+    <!-- A soft moon over the calm. -->
+    <item android:width="360dp" android:height="360dp" android:gravity="bottom|center_horizontal" android:bottom="-160dp">
+        <shape android:shape="oval">
+            <solid android:color="#33F4F1DE" />
+        </shape>
+    </item>
+</layer-list>

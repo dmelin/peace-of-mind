@@ -1,0 +1,89 @@
+package com.pieceofmind.app
+
+import android.app.Activity
+import android.content.ComponentName
+import android.content.Intent
+import android.os.Bundle
+import android.view.View
+import android.view.ViewGroup
+import android.widget.BaseAdapter
+import android.widget.GridView
+import android.widget.ImageView
+import android.widget.Switch
+import android.widget.TextView
+
+/** The Piece Of Mind home screen: the toggle on top, apps below. No widgets. */
+class HomeActivity : Activity() {
+
+    private var apps = emptyList<App>()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.home)
+        findViewById<View>(R.id.settings).setOnClickListener {
+            startActivity(Intent(this, AppsActivity::class.java))
+        }
+        findViewById<GridView>(R.id.grid).setOnItemClickListener { _, _, position, _ ->
+            val app = apps[position]
+            startActivity(
+                Intent(Intent.ACTION_MAIN)
+                    .addCategory(Intent.CATEGORY_LAUNCHER)
+                    .setComponent(ComponentName(app.pkg, app.activity))
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
+            )
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (Store(this).on || !showStandardHome()) render()
+    }
+
+    private fun showStandardHome(): Boolean {
+        startActivity(standardHome(this) ?: return false)
+        return true
+    }
+
+    // A home screen has nowhere to go back to.
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() = Unit
+
+    private fun render() {
+        val store = Store(this)
+        findViewById<Switch>(R.id.toggle).apply {
+            setOnCheckedChangeListener(null)
+            isChecked = store.on
+            setOnCheckedChangeListener { _, checked ->
+                store.on = checked
+                PauseService.sync()
+                ToggleWidget.refresh(context)
+                if (checked || !showStandardHome()) render()
+            }
+        }
+        findViewById<TextView>(R.id.state).setText(
+            when {
+                !store.on -> R.string.off
+                store.blockerEnabled() && store.notificationAccess() -> R.string.on
+                else -> R.string.needs_setup
+            }
+        )
+
+        // While PoM is on, only allowed apps are listed.
+        val hidden = if (store.on) store.blocked - exemptPackages(this) else emptySet()
+        apps = installedApps(this).filter { it.pkg !in hidden }
+        findViewById<GridView>(R.id.grid).adapter = Adapter()
+    }
+
+    private inner class Adapter : BaseAdapter() {
+        override fun getCount() = apps.size
+        override fun getItem(position: Int) = apps[position]
+        override fun getItemId(position: Int) = position.toLong()
+
+        override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+            val cell = convertView ?: layoutInflater.inflate(R.layout.home_app, parent, false)
+            cell.findViewById<ImageView>(R.id.icon).setImageDrawable(apps[position].icon)
+            cell.findViewById<TextView>(R.id.name).text = apps[position].label
+            return cell
+        }
+    }
+}
