@@ -54,22 +54,27 @@ class HomeActivity : Activity() {
             setOnCheckedChangeListener(null)
             isChecked = store.on
             setOnCheckedChangeListener { _, checked ->
-                store.on = checked
-                PauseService.sync()
-                ToggleWidget.refresh(context)
-                if (checked || !showStandardHome()) render()
+                if (checked) {
+                    setPom(context, true)
+                    render()
+                } else {
+                    render() // stays on until the screen lock is confirmed
+                    startActivity(Intent(context, UnlockActivity::class.java))
+                }
             }
         }
         findViewById<TextView>(R.id.state).setText(
             when {
                 !store.on -> R.string.off
-                store.blockerEnabled() && store.notificationAccess() -> R.string.on
-                else -> R.string.needs_setup
+                !store.blockerEnabled() || !store.notificationAccess() -> R.string.needs_setup
+                !hasScreenLock(this) -> R.string.no_lock
+                else -> R.string.on
             }
         )
 
         // While PoM is on, only allowed apps are listed.
-        val hidden = if (store.on) store.blocked - exemptPackages(this) else emptySet()
+        findViewById<View>(R.id.settings).visibility = if (store.on) View.GONE else View.VISIBLE
+        val hidden = if (store.on) store.blocked - exemptPackages(this) + LOCKED_PACKAGES else emptySet()
         apps = installedApps(this).filter { it.pkg !in hidden }
         findViewById<GridView>(R.id.grid).adapter = Adapter()
     }

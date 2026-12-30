@@ -8,6 +8,9 @@
     <string name="open_accessibility">Open Accessibility settings</string>
     <string name="open_notification_access">Allow notification access</string>
     <string name="use_home">Use as home screen</string>
+    <string name="unlock_title">Turn off Piece Of Mind</string>
+    <string name="no_lock">On, no screen lock set</string>
+    <string name="settings_locked">Turn off Piece Of Mind to open App Settings</string>
     <string name="needs_setup">On, setup needed</string>
     <string name="blocked">Blocked by Piece Of Mind</string>
     <string name="blocker_description">Sends you back to the home screen when you open an app you have not allowed, while Piece Of Mind is on. It only reads which app is in front.</string>

@@ -11,8 +11,8 @@ android {
         applicationId = "com.pieceofmind.app"
         minSdk = 31 // widgets can only hold a real Switch from Android 12
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.1"
+        versionCode = 2
+        versionName = "0.2"
     }
 
     buildTypes {

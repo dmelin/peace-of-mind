@@ -21,7 +21,7 @@ class BlockerService : AccessibilityService() {
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
         val pkg = event.packageName?.toString() ?: return
         val store = Store(this)
-        if (!store.on || pkg !in store.blocked) return
+        if (!store.on || (pkg !in store.blocked && pkg !in LOCKED_PACKAGES)) return
 
         performGlobalAction(GLOBAL_ACTION_HOME)
         Toast.makeText(this, R.string.blocked, Toast.LENGTH_SHORT).show()

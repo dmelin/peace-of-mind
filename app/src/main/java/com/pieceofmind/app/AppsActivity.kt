@@ -13,6 +13,7 @@ import android.widget.ImageView
 import android.widget.ListView
 import android.widget.Switch
 import android.widget.TextView
+import android.widget.Toast
 
 /** App Settings: every app on the phone with its "Allow during PoM" switch. */
 class AppsActivity : Activity() {
@@ -35,6 +36,10 @@ class AppsActivity : Activity() {
     override fun onResume() {
         super.onResume()
         val store = Store(this)
+        if (store.on) {
+            Toast.makeText(this, R.string.settings_locked, Toast.LENGTH_SHORT).show()
+            return finish()
+        }
         val blocker = store.blockerEnabled()
         val notifications = store.notificationAccess()
         val isHome = getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_HOME)
