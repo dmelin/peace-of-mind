@@ -1,67 +1,54 @@
 package com.pieceofmind.app
 
-import android.app.Activity
-import android.app.role.RoleManager
-import android.content.Intent
 import android.os.Bundle
-import android.provider.Settings
 import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
-import android.widget.Button
 import android.widget.ImageView
 import android.widget.ListView
 import android.widget.Switch
 import android.widget.TextView
-import android.widget.Toast
 
-/** App Settings: every app on the phone with its "Allow during PoM" switch. */
-class AppsActivity : Activity() {
+/** Apps: every app on the phone with its "Allow during PoM" switch. */
+class AppsActivity : LockedActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.apps)
-        findViewById<Button>(R.id.use_home).setOnClickListener {
-            val roles = getSystemService(RoleManager::class.java)
-            startActivityForResult(roles.createRequestRoleIntent(RoleManager.ROLE_HOME), 0)
-        }
-        findViewById<Button>(R.id.enable).setOnClickListener {
-            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-        }
-        findViewById<Button>(R.id.enable_notifications).setOnClickListener {
-            startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
-        }
     }
 
-    override fun onResume() {
-        super.onResume()
-        val store = Store(this)
-        if (store.on) {
-            Toast.makeText(this, R.string.settings_locked, Toast.LENGTH_SHORT).show()
-            return finish()
-        }
-        val blocker = store.blockerEnabled()
-        val notifications = store.notificationAccess()
-        val isHome = getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_HOME)
-        fun show(id: Int, visible: Boolean) {
-            findViewById<View>(id).visibility = if (visible) View.VISIBLE else View.GONE
-        }
-        show(R.id.use_home, !isHome)
-        show(R.id.setup, !blocker || !notifications)
-        show(R.id.enable, !blocker)
-        show(R.id.enable_notifications, !notifications)
-        findViewById<ListView>(R.id.list).adapter = Adapter(installedApps(this).filter { it.pkg !in exemptPackages(this) })
-        ToggleWidget.refresh(this)
+    override fun onUnlockedResume() {
+        findViewById<ListView>(R.id.list).adapter = Adapter(groupedRows())
     }
 
-    private inner class Adapter(private val apps: List<App>) : BaseAdapter() {
-        override fun getCount() = apps.size
-        override fun getItem(position: Int) = apps[position]
+    private class Header(val title: String, val apps: List<App>)
+
+    /** A heading (Header) followed by its apps (App), "Other" last. */
+    private fun groupedRows(): List<Any> {
+        val exempt = exemptPackages(this)
+        val category = categorizer(this)
+        val other = getString(R.string.cat_other)
+        return installedApps(this)
+            .filter { it.pkg !in exempt }
+            .groupBy { category(it.pkg) }
+            .entries
+            .sortedWith(compareBy({ it.key == other }, { it.key }))
+            .flatMap { listOf(Header(it.key, it.value)) + it.value }
+    }
+
+    private inner class Adapter(private val rows: List<Any>) : BaseAdapter() {
+        override fun getCount() = rows.size
+        override fun getItem(position: Int) = rows[position]
+        override fun getViewTypeCount() = 2
+        override fun getItemViewType(position: Int) = if (rows[position] is App) 0 else 1
+        override fun areAllItemsEnabled() = false
+        override fun isEnabled(position: Int) = rows[position] is App
         override fun getItemId(position: Int) = position.toLong()
 
         override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+            val app = rows[position] as? App
+                ?: return header(rows[position] as Header, convertView, parent)
             val row = convertView ?: layoutInflater.inflate(R.layout.app_row, parent, false)
-            val app = apps[position]
             row.findViewById<ImageView>(R.id.icon).setImageDrawable(app.icon)
             row.findViewById<TextView>(R.id.name).text = app.label
             row.findViewById<Switch>(R.id.allow).apply {
@@ -69,11 +56,29 @@ class AppsActivity : Activity() {
                 isChecked = app.pkg !in Store(context).blocked
                 contentDescription = getString(R.string.allow_app, app.label)
                 setOnCheckedChangeListener { _, checked ->
-                    Store(context).setAllowed(app.pkg, checked)
-                    PauseService.sync()
+                    allow(listOf(app), checked)
                 }
             }
             return row
+        }
+
+        /** The category's switch is on only when all its apps are allowed. */
+        private fun header(header: Header, convertView: View?, parent: ViewGroup): View {
+            val view = convertView ?: layoutInflater.inflate(R.layout.app_header, parent, false)
+            view.findViewById<TextView>(R.id.title).text = header.title
+            view.findViewById<Switch>(R.id.all).apply {
+                setOnCheckedChangeListener(null) // rows are reused
+                isChecked = header.apps.none { it.pkg in Store(context).blocked }
+                contentDescription = getString(R.string.allow_app, header.title)
+                setOnCheckedChangeListener { _, checked -> allow(header.apps, checked) }
+            }
+            return view
+        }
+
+        private fun allow(apps: List<App>, allowed: Boolean) {
+            apps.forEach { Store(this@AppsActivity).setAllowed(it.pkg, allowed) }
+            PauseService.sync()
+            notifyDataSetChanged() // keeps the category and app switches in step
         }
     }
 }

@@ -21,7 +21,7 @@ class HomeActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.home)
         findViewById<View>(R.id.settings).setOnClickListener {
-            startActivity(Intent(this, AppsActivity::class.java))
+            startActivity(Intent(this, SettingsActivity::class.java))
         }
         findViewById<GridView>(R.id.grid).setOnItemClickListener { _, _, position, _ ->
             val app = apps[position]
@@ -50,6 +50,7 @@ class HomeActivity : Activity() {
 
     private fun render() {
         val store = Store(this)
+        store.wallpaper.showIn(findViewById(R.id.wallpaper))
         findViewById<Switch>(R.id.toggle).apply {
             setOnCheckedChangeListener(null)
             isChecked = store.on
@@ -63,14 +64,9 @@ class HomeActivity : Activity() {
                 }
             }
         }
-        findViewById<TextView>(R.id.state).setText(
-            when {
-                !store.on -> R.string.off
-                !store.blockerEnabled() || !store.notificationAccess() -> R.string.needs_setup
-                !hasScreenLock(this) -> R.string.no_lock
-                else -> R.string.on
-            }
-        )
+        // Only speaks up when blocking cannot work; the switch already shows on or off.
+        val needsSetup = store.on && !(store.blockerEnabled() && store.notificationAccess())
+        findViewById<View>(R.id.state).visibility = if (needsSetup) View.VISIBLE else View.GONE
 
         // While PoM is on, only allowed apps are listed.
         findViewById<View>(R.id.settings).visibility = if (store.on) View.GONE else View.VISIBLE

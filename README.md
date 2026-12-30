@@ -3,8 +3,9 @@
 A very simple Android focus app. Switch it on and the apps you have not allowed are blocked.
 
 - Home screen widget with an On/Off switch
-- App Settings: choose which apps are allowed during PoM
-- Child lock: switching off asks for the screen lock, and App Settings, phone Settings
+- Settings > Apps: choose which apps are allowed during PoM, one by one or a whole category
+- Settings > Theme: a built-in wallpaper or your own photo for the Piece Of Mind home screen
+- Child lock: switching off asks for the screen lock, and Piece Of Mind settings, phone Settings
   and the uninstaller are unavailable while on
 - Sends you back home when you open a blocked app
 - Pauses notifications from blocked apps (experimental, not yet tested)

@@ -25,18 +25,11 @@ class ToggleWidget : AppWidgetProvider() {
     }
 
     private fun render(context: Context, manager: AppWidgetManager, id: Int) {
-        val store = Store(context)
-        val on = store.on
-        val state = when {
-            !on -> R.string.off
-            !store.blockerEnabled() || !store.notificationAccess() -> R.string.needs_setup
-            !hasScreenLock(context) -> R.string.no_lock
-            else -> R.string.on
-        }
+        val on = Store(context).on
         val settings = PendingIntent.getActivity(
             context,
             0,
-            Intent(context, AppsActivity::class.java),
+            Intent(context, SettingsActivity::class.java),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         // Mutable so the system can add EXTRA_CHECKED; the intent is explicit.
@@ -55,10 +48,9 @@ class ToggleWidget : AppWidgetProvider() {
         )
         val views = RemoteViews(context.packageName, R.layout.toggle_widget).apply {
             setCompoundButtonChecked(R.id.toggle, on)
-            setTextViewText(R.id.state, context.getString(state))
             setOnClickPendingIntent(R.id.settings, settings)
             setOnCheckedChangeResponse(R.id.toggle, RemoteViews.RemoteResponse.fromPendingIntent(if (on) unlock else toggle))
-            setViewVisibility(R.id.settings, if (on) View.GONE else View.VISIBLE)
+            setViewVisibility(R.id.settings, if (on) View.INVISIBLE else View.VISIBLE)
         }
         manager.updateAppWidget(id, views)
     }

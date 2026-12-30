@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Piece Of Mind</string>
-    <string name="app_settings">App Settings</string>
+    <string name="app_settings">Settings</string>
+    <string name="theme">Theme</string>
+    <string name="apps">Apps</string>
+    <string name="wallpaper_calm">Calm</string>
+    <string name="wallpaper_dusk">Dusk</string>
+    <string name="wallpaper_night">Night</string>
+    <string name="wallpaper_photo">Your photo</string>
+    <string name="photo_failed">Could not use that photo</string>
     <string name="allow_header">Allow during PoM</string>
     <string name="allow_app">Allow %1$s during PoM</string>
     <string name="setup">To block apps and pause their notifications, give Piece Of Mind the access below.</string>
@@ -9,11 +16,19 @@
     <string name="open_notification_access">Allow notification access</string>
     <string name="use_home">Use as home screen</string>
     <string name="unlock_title">Turn off Piece Of Mind</string>
-    <string name="no_lock">On, no screen lock set</string>
-    <string name="settings_locked">Turn off Piece Of Mind to open App Settings</string>
-    <string name="needs_setup">On, setup needed</string>
+    <string name="settings_locked">Turn off Piece Of Mind to open Settings</string>
+    <string name="needs_setup">Setup needed</string>
     <string name="blocked">Blocked by Piece Of Mind</string>
     <string name="blocker_description">Sends you back to the home screen when you open an app you have not allowed, while Piece Of Mind is on. It only reads which app is in front.</string>
-    <string name="on">On</string>
-    <string name="off">Off</string>
+    <string name="cat_communication">Communication</string>
+    <string name="cat_internet">Internet</string>
+    <string name="cat_music">Music &amp; audio</string>
+    <string name="cat_photos">Photos &amp; camera</string>
+    <string name="cat_maps">Maps &amp; travel</string>
+    <string name="cat_tools">Productivity</string>
+    <string name="cat_games">Games</string>
+    <string name="cat_video">Video</string>
+    <string name="cat_social">Social</string>
+    <string name="cat_news">News</string>
+    <string name="cat_other">Other</string>
 </resources>

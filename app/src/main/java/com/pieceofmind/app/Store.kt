@@ -13,6 +13,10 @@ class Store(private val context: Context) {
         get() = prefs.getBoolean("on", false)
         set(value) = prefs.edit().putBoolean("on", value).apply()
 
+    var wallpaper: Wallpaper
+        get() = Wallpaper.values().firstOrNull { it.name == prefs.getString("wallpaper", null) } ?: Wallpaper.CALM
+        set(value) = prefs.edit().putString("wallpaper", value.name).apply()
+
     /** Packages with "Allow during PoM" switched off. */
     val blocked: Set<String>
         get() = prefs.getStringSet("blocked", emptySet()).orEmpty()
