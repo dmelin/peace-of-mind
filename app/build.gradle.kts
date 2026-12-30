@@ -11,8 +11,8 @@ android {
         applicationId = "com.peaceofmind.app"
         minSdk = 31 // widgets can only hold a real Switch from Android 12
         targetSdk = 34
-        versionCode = 4
-        versionName = "0.4"
+        versionCode = 5
+        versionName = "0.5"
     }
 
     buildTypes {
